@@ -1,0 +1,179 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mui/toolpad/v0.11.0/docs/schemas/v1/definitions.json#properties/Page
+
+apiVersion: v1
+kind: page
+spec:
+  title: Gestion des prêts
+  content:
+    - component: Text
+      name: text
+      layout:
+        horizontalAlign: center
+        verticalAlign: center
+      props:
+        value: Gestion des prêts
+        variant: h1
+
+    - component: Text
+      name: textAjouterTitre
+      props:
+        value: Ajouter un prêt
+        variant: h2
+    - component: TextField
+      name: tfLivreId
+      props:
+        label: ID du livre
+    - component: TextField
+      name: tfEmprunteur
+      props:
+        label: Nom de l'emprunteur
+    - component: TextField
+      name: tfDateRetour
+      props:
+        label: Date de retour (YYYY-MM-DD)
+    - component: Button
+      name: btnAjouter
+      props:
+        content: Ajouter le prêt
+        onClick:
+          $$jsExpressionAction: ajouterPret.call()
+    - component: Text
+      name: textModifierTitre
+      props:
+        value: Modifier un prêt
+        variant: h2
+
+    - component: TextField
+      name: tfModifierId
+      props:
+        label: ID du prêt
+    - component: TextField
+      name: tfModifierEmprunteur
+      props:
+        label: Nom de l'emprunteur
+    - component: TextField
+      name: tfModifierDateRetour
+      props:
+        label: Date de retour (YYYY-MM-DD)
+    - component: Button
+      name: btnModifier
+      props:
+        content: Modifier le prêt
+        onClick:
+          $$jsExpressionAction: modifierPret.call()
+    - component: Text
+      name: textSupprimerTitre
+      props:
+        value: Supprimer un prêt
+        variant: h2
+    - component: TextField
+      name: tfSupprimerId
+      props:
+        label: ID du prêt
+
+    - component: Button
+      name: btnSupprimer
+      props:
+        content: Supprimer le prêt
+        onClick:
+          $$jsExpressionAction: supprimerPret.call()
+
+  queries:
+    - name: ajouterPret
+      mode: mutation
+      query:
+        kind: rest
+        url:
+          $$jsExpression: "`${parameters.host}/api/prets`"
+        searchParams: []
+        headers:
+          - name: Authorization
+            value:
+              $$jsExpression: parameters.apiKey
+          - name: Content-Type
+            value: application/json
+        body:
+          kind: raw
+          contentType: application/json
+          content:
+            $$jsExpression:
+              "JSON.stringify({ livre_id: Number(parameters.livre_id),
+              emprunteur: parameters.emprunteur, date_retour:
+              parameters.date_retour })"
+        method: POST
+      parameters:
+        - name: host
+          value:
+            $$env: TOOLPAD_VAR_API_HOST
+        - name: apiKey
+          value:
+            $$env: TOOLPAD_VAR_API_KEY
+        - name: livre_id
+          value:
+            $$jsExpression: tfLivreId.value
+        - name: emprunteur
+          value:
+            $$jsExpression: tfEmprunteur.value
+        - name: date_retour
+          value:
+            $$jsExpression: tfDateRetour.value
+
+    - name: modifierPret
+      mode: mutation
+      query:
+        kind: rest
+        url:
+          $$jsExpression: "`${parameters.host}/api/prets/${parameters.id}`"
+        searchParams: []
+        headers:
+          - name: Authorization
+            value:
+              $$jsExpression: parameters.apiKey
+          - name: Content-Type
+            value: application/json
+        body:
+          kind: raw
+          contentType: application/json
+          content:
+            $$jsExpression: "JSON.stringify({ emprunteur: parameters.emprunteur,
+              date_retour: parameters.date_retour })"
+        method: PUT
+      parameters:
+        - name: host
+          value:
+            $$env: TOOLPAD_VAR_API_HOST
+        - name: apiKey
+          value:
+            $$env: TOOLPAD_VAR_API_KEY
+        - name: id
+          value:
+            $$jsExpression: tfModifierId.value
+        - name: emprunteur
+          value:
+            $$jsExpression: tfModifierEmprunteur.value
+        - name: date_retour
+          value:
+            $$jsExpression: tfModifierDateRetour.value
+
+    - name: supprimerPret
+      mode: mutation
+      query:
+        kind: rest
+        url:
+          $$jsExpression: "`${parameters.host}/api/prets/${parameters.id}`"
+        searchParams: []
+        headers:
+          - name: Authorization
+            value:
+              $$jsExpression: parameters.apiKey
+        method: DELETE
+      parameters:
+        - name: host
+          value:
+            $$env: TOOLPAD_VAR_API_HOST
+        - name: apiKey
+          value:
+            $$env: TOOLPAD_VAR_API_KEY
+        - name: id
+          value:
+            $$jsExpression: tfSupprimerId.value

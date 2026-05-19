@@ -1,0 +1,295 @@
+{
+  "info": {
+    "_postman_id": "63ab80ec-baf2-4d4a-b3c9-129590e41403",
+    "name": "sw_épreuvefinale_2431653",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51577342",
+    "_collection_link": "https://go.postman.co/collection/51577342-63ab80ec-baf2-4d4a-b3c9-129590e41403?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Afficher la liste",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "cle_api a1aec8407aafc90dc501",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/livres",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "livres"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Afficher la liste (avec option \"tous\")",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "cle_api a1aec8407aafc90dc501",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/livres?all=true",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "livres"
+          ],
+          "query": [
+            {
+              "key": "all",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ajouter un nouveau livre",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "cle_api a1aec8407aafc90dc501",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"bibliotheque_id\": 1,\r\n  \"titre\": \"test\",\r\n  \"auteur\": \"test\",\r\n  \"isbn\": \"test\",\r\n  \"description\": \"test\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/livres",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "livres"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Détails et Prêts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "cle_api a1aec8407aafc90dc501",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/livres/7",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "livres",
+            "7"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Supprimer un livre",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "cle_api a1aec8407aafc90dc501",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/livres/6",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "livres",
+            "6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Modifier le statut",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "cle_api a1aec8407aafc90dc501",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"disponible\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/livres/7/statut",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "livres",
+            "7",
+            "statut"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ajouter un utilisateur",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "cle_api a1aec8407aafc90dc501",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nom\": \"Test\",\r\n  \"courriel\": \"test\",\r\n  \"password\": \"123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Recuperer ou regenerer la clé API",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"courriel\": \"test\",\r\n  \"password\": \"123\",\r\n  \"regenere\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/users/cle",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users",
+            "cle"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ajouter un prêt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "cle_api a1aec8407aafc90dc501",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"livre_id\": 7,\r\n  \"emprunteur\": \"string\",\r\n  \"date_retour\": \"2026-05-06\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/prets",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "prets"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

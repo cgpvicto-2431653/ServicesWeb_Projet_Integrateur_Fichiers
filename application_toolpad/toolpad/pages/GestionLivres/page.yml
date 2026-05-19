@@ -1,0 +1,287 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mui/toolpad/v0.11.0/docs/schemas/v1/definitions.json#properties/Page
+
+apiVersion: v1
+kind: page
+spec:
+  title: Gestion des livres
+  content:
+    - component: Text
+      name: text
+      layout:
+        horizontalAlign: center
+        verticalAlign: center
+      props:
+        value: Gestion des livres
+        variant: h1
+
+    - component: Text
+      name: textListeTitre
+      props:
+        value: Liste des livres
+        variant: h2
+    - component: DataGrid
+      name: dataGrid
+      props:
+        rows:
+          $$jsExpression: getLivres.data
+        columns:
+          - field: id
+            type: number
+          - field: bibliotheque_id
+            type: number
+          - field: titre
+            type: string
+          - field: auteur
+            type: string
+          - field: isbn
+            type: string
+          - field: date_ajout
+            type: dateTime
+          - field: disponible
+            type: boolean
+          - field: description
+            type: string
+
+    - component: Text
+      name: textAjouterTitre
+      props:
+        value: Ajouter un livre
+        variant: h2
+    - component: TextField
+      name: tfTitre
+      props:
+        label: Titre
+    - component: TextField
+      name: tfAuteur
+      props:
+        label: Auteur
+    - component: TextField
+      name: tfIsbn
+      props:
+        label: ISBN
+    - component: TextField
+      name: tfDescription
+      props:
+        label: Description
+    - component: Button
+      name: btnAjouter
+      props:
+        content: Ajouter le livre
+        onClick:
+          $$jsExpressionAction: ajouterLivre.call()
+
+    - component: Text
+      name: textDetailTitre
+      props:
+        value: Détail d'un livre
+        variant: h2
+    - component: TextField
+      name: tfDetailId
+      props:
+        label: ID du livre
+    - component: Button
+      name: btnDetail
+      props:
+        content: Chercher
+        onClick:
+          $$jsExpressionAction: getLivre.call()
+    - component: Text
+      name: txtDetailInfo
+      props:
+        value:
+          $$jsExpression: "getLivre.data ? `ID: ${getLivre.data.id} | Titre: ${getLivre.data.titre} | Auteur: ${getLivre.data.auteur} | ISBN: ${getLivre.data.isbn} | Disponible: ${getLivre.data.disponible ? 'Oui' : 'Non'} | Description: ${getLivre.data.description}` : ''"
+    - component: Text
+      name: txtDetailPrets
+      props:
+        value:
+          $$jsExpression: "getLivre.data ? `Prêts: ${getLivre.data.prets.length === 0 ? 'Aucun prêt pour ce livre' : getLivre.data.prets.map(p => `${p.emprunteur} (${p.date_retour}) - ${p.statut_pret}`).join(', ')}` : ''"
+
+    - component: Text
+      name: textStatutTitre
+      props:
+        value: Modifier le statut d'un livre
+        variant: h2
+    - component: TextField
+      name: tfStatutId
+      props:
+        label: ID du livre
+    - component: Select
+      name: selectStatut
+      props:
+        label: Statut
+        options:
+          - value: "true"
+            label: Disponible
+          - value: "false"
+            label: Emprunté
+    - component: Button
+      name: btnStatut
+      props:
+        content: Modifier le statut
+        onClick:
+          $$jsExpressionAction: modifierStatut.call()
+    - component: Text
+      name: txtStatutResultat
+      props:
+        value:
+          $$jsExpression: "modifierStatut.data ? `Statut mis à jour : ${modifierStatut.data.disponible ? 'Disponible' : 'Emprunté'}` : ''"
+
+    - component: Text
+      name: textSupprimerTitre
+      props:
+        value: Supprimer un livre
+        variant: h2
+    - component: TextField
+      name: tfSupprimerId
+      props:
+        label: ID du livre
+    - component: Button
+      name: btnSupprimer
+      props:
+        content: Supprimer le livre
+        onClick:
+          $$jsExpressionAction: supprimerLivre.call()
+    - component: Text
+      name: txtSupprimerResultat
+      props:
+        value:
+          $$jsExpression: "supprimerLivre.error?.message?.includes('Unexpected end of JSON') ? 'Livre supprimé avec succès!' : supprimerLivre.error ? supprimerLivre.error.message : ''"
+
+  queries:
+    - name: getLivres
+      mode: query
+      query:
+        kind: rest
+        url:
+          $$jsExpression: "`${parameters.host}/api/livres?all=true`"
+        searchParams: []
+        headers:
+          - name: Authorization
+            value:
+              $$jsExpression: parameters.apiKey
+        method: GET
+      parameters:
+        - name: host
+          value:
+            $$env: TOOLPAD_VAR_API_HOST
+        - name: apiKey
+          value:
+            $$env: TOOLPAD_VAR_API_KEY
+
+    - name: getLivre
+      mode: mutation
+      query:
+        kind: rest
+        url:
+          $$jsExpression: "`${parameters.host}/api/livres/${parameters.id}`"
+        searchParams: []
+        headers:
+          - name: Authorization
+            value:
+              $$jsExpression: parameters.apiKey
+        method: GET
+      parameters:
+        - name: host
+          value:
+            $$env: TOOLPAD_VAR_API_HOST
+        - name: apiKey
+          value:
+            $$env: TOOLPAD_VAR_API_KEY
+        - name: id
+          value:
+            $$jsExpression: tfDetailId.value
+
+    - name: ajouterLivre
+      mode: mutation
+      query:
+        kind: rest
+        url:
+          $$jsExpression: "`${parameters.host}/api/livres`"
+        searchParams: []
+        headers:
+          - name: Authorization
+            value:
+              $$jsExpression: parameters.apiKey
+          - name: Content-Type
+            value: application/json
+        body:
+          kind: raw
+          contentType: application/json
+          content:
+            $$jsExpression: "JSON.stringify({ bibliotheque_id: 1, titre: parameters.titre, auteur: parameters.auteur, isbn: parameters.isbn, description: parameters.description })"
+        method: POST
+      parameters:
+        - name: host
+          value:
+            $$env: TOOLPAD_VAR_API_HOST
+        - name: apiKey
+          value:
+            $$env: TOOLPAD_VAR_API_KEY
+        - name: titre
+          value:
+            $$jsExpression: tfTitre.value
+        - name: auteur
+          value:
+            $$jsExpression: tfAuteur.value
+        - name: isbn
+          value:
+            $$jsExpression: tfIsbn.value
+        - name: description
+          value:
+            $$jsExpression: tfDescription.value
+
+    - name: modifierStatut
+      mode: mutation
+      query:
+        kind: rest
+        url:
+          $$jsExpression: "`${parameters.host}/api/livres/${parameters.id}/statut`"
+        searchParams: []
+        headers:
+          - name: Authorization
+            value:
+              $$jsExpression: parameters.apiKey
+          - name: Content-Type
+            value: application/json
+        body:
+          kind: raw
+          contentType: application/json
+          content:
+            $$jsExpression: "JSON.stringify({ disponible: parameters.disponible === 'true' })"
+        method: PATCH
+      parameters:
+        - name: host
+          value:
+            $$env: TOOLPAD_VAR_API_HOST
+        - name: apiKey
+          value:
+            $$env: TOOLPAD_VAR_API_KEY
+        - name: id
+          value:
+            $$jsExpression: tfStatutId.value
+        - name: disponible
+          value:
+            $$jsExpression: selectStatut.value
+
+    - name: supprimerLivre
+      mode: mutation
+      query:
+        kind: rest
+        url:
+          $$jsExpression: "`${parameters.host}/api/livres/${parameters.id}`"
+        searchParams: []
+        headers:
+          - name: Authorization
+            value:
+              $$jsExpression: parameters.apiKey
+        method: DELETE
+      parameters:
+        - name: host
+          value:
+            $$env: TOOLPAD_VAR_API_HOST
+        - name: apiKey
+          value:
+            $$env: TOOLPAD_VAR_API_KEY
+        - name: id
+          value:
+            $$jsExpression: tfSupprimerId.value

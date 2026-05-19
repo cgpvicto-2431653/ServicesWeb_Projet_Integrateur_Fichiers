@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Épreuve finale - Services Web H26</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1>Épreuve finale - Services Web H26</h1>
+        <p>Albion Selimaj</p>
+    </div>
+
+    <div class="container">
+        <div class="column">
+            <h2>Création d'une bibliothèque</h2>
+            <div class="form-group">
+                <label>Nom de la bibliothèque</label>
+                <input type="text" id="reg-nom">
+            </div>
+            <div class="form-group">
+                <label>Courriel</label>
+                <input type="email" id="reg-email">
+            </div>
+            <div class="form-group">
+                <label>Mot de passe</label>
+                <input type="password" id="reg-pass">
+                <button type="button" class="toggle-password" onclick="togglePass('reg-pass')">👁️</button>
+            </div>
+            <div class="footer-action">
+                <button class="main-btn" onclick="creerCompte()">Créer</button>
+            </div>
+            <div id="reg-result" class="result"></div>
+        </div>
+
+        <div class="column">
+            <h2>Récupération d'une clé api</h2>
+            <div class="form-group">
+                <label>Courriel</label>
+                <input type="email" id="auth-email">
+            </div>
+            <div class="form-group">
+                <label>Mot de passe</label>
+                <input type="password" id="auth-pass">
+                <button type="button" class="toggle-password" onclick="togglePass('auth-pass')">👁️</button>
+            </div>
+            <div style="margin-top:10px">
+                <input type="checkbox" id="auth-regen"> Générer une nouvelle clé
+            </div>
+            <div class="footer-action">
+                <button class="main-btn" onclick="getCle()">Récupérer</button>
+            </div>
+            <div id="auth-result" class="result"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
